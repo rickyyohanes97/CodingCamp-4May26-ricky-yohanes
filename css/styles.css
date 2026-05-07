@@ -1,0 +1,580 @@
+/* =============================================================================
+   css/styles.css — Todo Life Dashboard
+   All styles for the dashboard live in this single file.
+   Organised by concern:
+     1. Reset & base
+     2. Layout
+     3. Section headings
+     4. Greeting Panel
+     5. Focus Timer
+     6. Todo List
+     7. Quick Links
+     8. Shared components (buttons, inputs)
+   ============================================================================= */
+
+/* =============================================================================
+   1. RESET & BASE
+   ============================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colour palette */
+  --colour-bg:           #0f1117;
+  --colour-surface:      #1a1d27;
+  --colour-surface-alt:  #22263a;
+  --colour-border:       #2e3250;
+  --colour-text:         #e2e8f0;
+  --colour-text-muted:   #8892a4;
+  --colour-accent:       #6c8ef5;
+  --colour-accent-hover: #8aa4ff;
+  --colour-danger:       #e05c6a;
+  --colour-danger-hover: #f07080;
+  --colour-success:      #4caf7d;
+
+  /* Typography */
+  --font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont,
+                 'Helvetica Neue', Arial, sans-serif;
+  --font-size-base: 16px;
+  --line-height-base: 1.5;
+
+  /* Spacing */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Transitions */
+  --transition: 150ms ease;
+}
+
+[data-theme="light"] {
+  --colour-bg:           #f5f7fa;
+  --colour-surface:      #ffffff;
+  --colour-surface-alt:  #eef1f7;
+  --colour-border:       #d0d7e3;
+  --colour-text:         #1a1d27;
+  --colour-text-muted:   #5a6478;
+  --colour-accent:       #4a6ef0;
+  --colour-accent-hover: #3a5ee0;
+  --colour-danger:       #d94f5c;
+  --colour-danger-hover: #c43f4c;
+  --colour-success:      #3a9e6a;
+}
+
+html {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--colour-bg);
+  color: var(--colour-text);
+  min-height: 100vh;
+  padding: var(--space-lg);
+}
+
+/* =============================================================================
+   2. LAYOUT — four-panel grid
+   ============================================================================= */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto;
+  gap: var(--space-lg);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Each panel is a card */
+.panel {
+  background-color: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Responsive: stack to single column on narrow viewports */
+@media (max-width: 680px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body {
+    padding: var(--space-md);
+  }
+}
+
+/* =============================================================================
+   3. SECTION HEADINGS
+   ============================================================================= */
+
+.panel-heading {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--colour-text-muted);
+  border-bottom: 1px solid var(--colour-border);
+  padding-bottom: var(--space-sm);
+}
+
+/* =============================================================================
+   4. GREETING PANEL
+   ============================================================================= */
+
+.panel-greeting {
+  align-items: flex-start;
+}
+
+.greeting-text {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--colour-text);
+  line-height: 1.2;
+}
+
+.clock-display {
+  font-size: 3rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--colour-accent);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.date-display {
+  font-size: 0.95rem;
+  color: var(--colour-text-muted);
+}
+
+.name-input-row {
+  display: flex;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.name-input-row .text-input {
+  flex: 1;
+}
+
+/* =============================================================================
+   5. FOCUS TIMER
+   ============================================================================= */
+
+.panel-timer {
+  align-items: center;
+  text-align: center;
+}
+
+.timer-display {
+  font-size: 4.5rem;
+  font-weight: 200;
+  letter-spacing: 0.06em;
+  color: var(--colour-text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.timer-controls {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Completion message — hidden by default, shown when JS adds .visible */
+.timer-complete-msg {
+  display: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--colour-success);
+  background-color: rgba(76, 175, 125, 0.12);
+  border: 1px solid rgba(76, 175, 125, 0.3);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.timer-complete-msg.visible {
+  display: block;
+}
+
+/* Duration input row */
+.duration-input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.duration-input-row .text-input {
+  width: 80px;
+  text-align: center;
+}
+
+/* Duration error message — hidden by default */
+.duration-error {
+  display: none;
+  font-size: 0.8rem;
+  color: var(--colour-danger);
+  width: 100%;
+  text-align: center;
+}
+
+.duration-error:not(.hidden) {
+  display: block;
+}
+
+/* =============================================================================
+   6. TODO LIST
+   ============================================================================= */
+
+.task-input-row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.task-input-row .text-input {
+  flex: 1;
+}
+
+/* Sort control row */
+.sort-control-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.sort-label {
+  font-size: 0.875rem;
+  color: var(--colour-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sort-select {
+  flex: 1;
+  background-color: var(--colour-bg);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-sm);
+  color: var(--colour-text);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  padding: var(--space-sm) var(--space-md);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+  cursor: pointer;
+}
+
+.sort-select:focus {
+  border-color: var(--colour-accent);
+  box-shadow: 0 0 0 2px rgba(108, 142, 245, 0.25);
+}
+
+/* Task list container */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: var(--space-xs); /* room for scrollbar */
+}
+
+/* Scrollbar styling (Webkit) */
+.task-list::-webkit-scrollbar {
+  width: 4px;
+}
+.task-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.task-list::-webkit-scrollbar-thumb {
+  background: var(--colour-border);
+  border-radius: 2px;
+}
+
+/* Individual task item */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background-color: var(--colour-surface-alt);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  transition: border-color var(--transition);
+}
+
+.task-item:hover {
+  border-color: var(--colour-accent);
+}
+
+/* Checkbox */
+.task-checkbox {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--colour-accent);
+  cursor: pointer;
+}
+
+/* Task text */
+.task-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--colour-text);
+  word-break: break-word;
+}
+
+/* Done state — strikethrough + muted colour */
+.task-item.done .task-text {
+  text-decoration: line-through;
+  color: var(--colour-text-muted);
+}
+
+/* Inline edit input */
+.task-edit-input {
+  flex: 1;
+  background-color: var(--colour-bg);
+  border: 1px solid var(--colour-accent);
+  border-radius: var(--radius-sm);
+  color: var(--colour-text);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  padding: var(--space-xs) var(--space-sm);
+  outline: none;
+}
+
+.task-edit-input:focus {
+  border-color: var(--colour-accent-hover);
+  box-shadow: 0 0 0 2px rgba(108, 142, 245, 0.25);
+}
+
+/* Task action buttons (edit, delete, save) */
+.task-edit-btn,
+.task-delete-btn,
+.task-save-btn {
+  flex-shrink: 0;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition),
+              color var(--transition);
+  white-space: nowrap;
+}
+
+.task-edit-btn,
+.task-save-btn {
+  background-color: transparent;
+  border-color: var(--colour-border);
+  color: var(--colour-text-muted);
+}
+
+.task-edit-btn:hover,
+.task-save-btn:hover {
+  background-color: var(--colour-accent);
+  border-color: var(--colour-accent);
+  color: #fff;
+}
+
+.task-delete-btn {
+  background-color: transparent;
+  border-color: var(--colour-border);
+  color: var(--colour-text-muted);
+}
+
+.task-delete-btn:hover {
+  background-color: var(--colour-danger);
+  border-color: var(--colour-danger);
+  color: #fff;
+}
+
+/* =============================================================================
+   7. QUICK LINKS
+   ============================================================================= */
+
+.link-input-row {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.link-input-row .text-input {
+  flex: 1;
+  min-width: 100px;
+}
+
+/* Links container */
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Individual link item wrapper */
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Link button / badge */
+.link-btn {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--colour-surface-alt);
+  border: 1px solid var(--colour-border);
+  border-radius: 999px; /* pill shape */
+  color: var(--colour-accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--transition), border-color var(--transition),
+              color var(--transition);
+  white-space: nowrap;
+}
+
+.link-btn:hover {
+  background-color: var(--colour-accent);
+  border-color: var(--colour-accent);
+  color: #fff;
+}
+
+/* Link delete button */
+.link-delete-btn {
+  flex-shrink: 0;
+  padding: 2px var(--space-xs);
+  font-size: 0.7rem;
+  font-weight: 600;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--colour-text-muted);
+  cursor: pointer;
+  transition: color var(--transition), background-color var(--transition),
+              border-color var(--transition);
+  line-height: 1;
+}
+
+.link-delete-btn:hover {
+  background-color: var(--colour-danger);
+  border-color: var(--colour-danger);
+  color: #fff;
+}
+
+/* =============================================================================
+   8. SHARED COMPONENTS — buttons and text inputs
+   ============================================================================= */
+
+/* Base button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition),
+              color var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--colour-accent);
+  outline-offset: 2px;
+}
+
+/* Primary button */
+.btn-primary {
+  background-color: var(--colour-accent);
+  border-color: var(--colour-accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--colour-accent-hover);
+  border-color: var(--colour-accent-hover);
+}
+
+/* Secondary button */
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--colour-border);
+  color: var(--colour-text-muted);
+}
+
+.btn-secondary:hover {
+  background-color: var(--colour-surface-alt);
+  border-color: var(--colour-accent);
+  color: var(--colour-text);
+}
+
+/* Text input */
+.text-input {
+  background-color: var(--colour-bg);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-sm);
+  color: var(--colour-text);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  padding: var(--space-sm) var(--space-md);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+  width: 100%;
+}
+
+.text-input::placeholder {
+  color: var(--colour-text-muted);
+}
+
+.text-input:focus {
+  border-color: var(--colour-accent);
+  box-shadow: 0 0 0 2px rgba(108, 142, 245, 0.25);
+}
+
+/* Error state for inputs (used by addLink validation) */
+.text-input.input-error {
+  border-color: var(--colour-danger);
+  box-shadow: 0 0 0 2px rgba(224, 92, 106, 0.25);
+}
+
+/* Theme toggle button — fixed top-right corner */
+.btn-theme-toggle {
+  position: fixed;
+  top: var(--space-md);
+  right: var(--space-md);
+  z-index: 100;
+  font-size: 1.1rem;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}

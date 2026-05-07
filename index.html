@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo Life Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <button id="theme-toggle" class="btn btn-theme-toggle" type="button" aria-label="Switch to light mode">
+      ☀️
+    </button>
+    <div class="dashboard-grid">
+
+      <!-- Greeting Panel -->
+      <section class="panel panel-greeting" aria-label="Greeting">
+        <h2 class="panel-heading">Welcome</h2>
+        <span id="greeting-text" class="greeting-text"></span>
+        <span id="clock-display" class="clock-display"></span>
+        <span id="date-display" class="date-display"></span>
+        <div class="name-input-row">
+          <input
+            id="name-input"
+            class="text-input"
+            type="text"
+            placeholder="Your name…"
+            aria-label="Enter your name for the greeting"
+            maxlength="50"
+          />
+          <button id="name-save-btn" class="btn btn-secondary" type="button">Save</button>
+        </div>
+      </section>
+
+      <!-- Focus Timer -->
+      <section class="panel panel-timer" aria-label="Focus Timer">
+        <h2 class="panel-heading">Focus Timer</h2>
+        <span id="timer-display" class="timer-display"></span>
+        <div class="timer-controls">
+          <button id="timer-start" class="btn btn-primary" type="button">Start</button>
+          <button id="timer-stop" class="btn btn-secondary" type="button">Stop</button>
+          <button id="timer-reset" class="btn btn-secondary" type="button">Reset</button>
+        </div>
+        <p id="timer-complete-msg" class="timer-complete-msg hidden" role="status">
+          Session complete! Take a break.
+        </p>
+        <div class="duration-input-row">
+          <input
+            id="duration-input"
+            class="text-input"
+            type="number"
+            min="1"
+            max="180"
+            placeholder="25"
+            aria-label="Timer duration in minutes (1–180)"
+          />
+          <button id="duration-save-btn" class="btn btn-secondary" type="button">Set</button>
+          <span id="duration-error" class="duration-error hidden" role="alert"></span>
+        </div>
+      </section>
+
+      <!-- Todo List -->
+      <section class="panel panel-todo" aria-label="Todo List">
+        <h2 class="panel-heading">Todo List</h2>
+        <div class="task-input-row">
+          <input
+            id="task-input"
+            class="text-input"
+            type="text"
+            placeholder="Add a new task…"
+            aria-label="New task description"
+          />
+          <button id="task-add-btn" class="btn btn-primary" type="button">Add</button>
+        </div>
+        <div class="sort-control-row">
+          <label for="sort-select" class="sort-label">Sort:</label>
+          <select id="sort-select" class="sort-select" aria-label="Sort tasks">
+            <option value="default">Default</option>
+            <option value="name-asc">Name A → Z</option>
+            <option value="name-desc">Name Z → A</option>
+            <option value="incomplete-first">Incomplete first</option>
+            <option value="complete-first">Complete first</option>
+          </select>
+        </div>
+        <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+      </section>
+
+      <!-- Quick Links -->
+      <section class="panel panel-links" aria-label="Quick Links">
+        <h2 class="panel-heading">Quick Links</h2>
+        <div class="link-input-row">
+          <input
+            id="link-label-input"
+            class="text-input"
+            type="text"
+            placeholder="Label"
+            aria-label="Link label"
+          />
+          <input
+            id="link-url-input"
+            class="text-input"
+            type="url"
+            placeholder="https://example.com"
+            aria-label="Link URL"
+          />
+          <button id="link-add-btn" class="btn btn-primary" type="button">Add</button>
+        </div>
+        <div id="link-list" class="link-list" aria-label="Saved links"></div>
+      </section>
+
+    </div>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
